@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Alex Hansen builds useful little things around Vancouver, WA and Portland, and believes in real digital ownership.">
+  <meta name="referrer" content="no-referrer">
+  <title>Alex Hansen · alxo.city</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c1915'/%3E%3Cpath fill='%23e8c547' d='M8 22V10h3.2l4.8 7.4L20.8 10H24v12h-2.8v-7.1L16.6 22h-1.2l-4.6-7.1V22H8z'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f3eee4;
+      --ink: #1c1915;
+      --muted: #4f4a42;
+      --line: #d4cbbd;
+      --accent: #8a4b12;
+      --accent-ink: #6d3a0c;
+      --card: #fffaf2;
+      --focus: #8a4b12;
+      --soon: #6d3a0c;
+      --soon-bg: #f0dfc4;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141210;
+        --ink: #f3eee4;
+        --muted: #c4bbb0;
+        --line: #3a342c;
+        --accent: #e8c547;
+        --accent-ink: #f0d56a;
+        --card: #1d1a16;
+        --focus: #e8c547;
+        --soon: #f0d56a;
+        --soon-bg: #3a3018;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .skip {
+      position: absolute;
+      left: 0.75rem;
+      top: -3rem;
+      z-index: 10;
+      padding: 0.5rem 0.75rem;
+      background: var(--ink);
+      color: var(--bg);
+      text-decoration: none;
+      border-radius: 0.35rem;
+    }
+
+    .skip:focus {
+      top: 0.75rem;
+    }
+
+    .wrap {
+      width: min(38rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2.25rem 0 3.5rem;
+    }
+
+    header {
+      margin-bottom: 2rem;
+    }
+
+    .kicker {
+      margin: 0 0 0.4rem;
+      font-size: 0.8125rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0 0 0.35rem;
+      font-family: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-size: clamp(2.1rem, 8vw, 3rem);
+      line-height: 1.1;
+      font-weight: 650;
+      letter-spacing: -0.03em;
+    }
+
+    .handle {
+      margin: 0 0 1.15rem;
+    }
+
+    .handle a {
+      color: var(--accent-ink);
+      font-weight: 650;
+      text-underline-offset: 0.18em;
+    }
+
+    .lede {
+      margin: 0;
+      max-width: 34rem;
+      font-size: 1.125rem;
+    }
+
+    h2 {
+      margin: 0 0 0.85rem;
+      font-size: 0.8125rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .projects {
+      list-style: none;
+      margin: 0 0 2.25rem;
+      padding: 0;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .projects a,
+    .projects .card {
+      display: block;
+      padding: 1rem 1.05rem 1.05rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .projects a:hover {
+      border-color: var(--accent);
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.45rem 0.65rem;
+    }
+
+    .name {
+      font-weight: 700;
+      font-size: 1.125rem;
+    }
+
+    .soon {
+      display: inline-block;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: var(--soon-bg);
+      color: var(--soon);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .blurb {
+      display: block;
+      margin-top: 0.3rem;
+      color: var(--muted);
+    }
+
+    .contact p {
+      margin: 0;
+    }
+
+    .contact a {
+      color: var(--accent-ink);
+      font-weight: 700;
+      font-size: 1.2rem;
+      text-underline-offset: 0.18em;
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 40rem) {
+      .wrap {
+        width: min(40rem, calc(100% - 3rem));
+        padding-top: 3.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header>
+      <p class="kicker">alxo.city</p>
+      <h1>Alex Hansen</h1>
+      <p class="handle"><a href="https://x.com/alxocity">@alxocity</a> on X</p>
+      <p class="lede">Builder in the Vancouver, WA / Portland area. I make useful little things, and I believe in real digital ownership.</p>
+    </header>
+
+    <main id="main">
+      <section aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Projects</h2>
+        <ul class="projects">
+          <li>
+            <div class="card">
+              <span class="row">
+                <span class="name">Good Neighbor Couv</span>
+                <span class="soon">Coming soon</span>
+              </span>
+              <span class="blurb">Free AI helper gifts for Clark County small businesses.</span>
+            </div>
+          </li>
+          <li>
+            <a href="https://math.alxo.city/">
+              <span class="row">
+                <span class="name">MATH</span>
+              </span>
+              <span class="blurb">Pictures made of numbers. Add them, paint with them, build from parts you hold.</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://vibe.alxo.city/">
+              <span class="row">
+                <span class="name">Vibe Chamber</span>
+              </span>
+              <span class="blurb">A daily tray of little scenes. Pick pieces, make a picture, keep it.</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact</h2>
+        <p><a href="mailto:hello@alxo.city">hello@alxo.city</a></p>
+      </section>
+    </main>
+
+    <footer>
+      <p>No trackers. Just a page.</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Page not found · Alex Hansen</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c1915'/%3E%3Cpath fill='%23e8c547' d='M8 22V10h3.2l4.8 7.4L20.8 10H24v12h-2.8v-7.1L16.6 22h-1.2l-4.6-7.1V22H8z'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f3eee4;
+      --ink: #1c1915;
+      --muted: #4f4a42;
+      --accent-ink: #6d3a0c;
+      --focus: #8a4b12;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141210;
+        --ink: #f3eee4;
+        --muted: #c4bbb0;
+        --accent-ink: #f0d56a;
+        --focus: #e8c547;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.55;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(38rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 3.5rem 0;
+    }
+
+    .kicker {
+      margin: 0 0 0.4rem;
+      font-size: 0.8125rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-family: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-size: clamp(2rem, 8vw, 2.75rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    p {
+      margin: 0 0 1.25rem;
+      max-width: 32rem;
+    }
+
+    a {
+      color: var(--accent-ink);
+      font-weight: 700;
+      text-underline-offset: 0.18em;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="kicker">404</p>
+    <h1>This page isn’t here.</h1>
+    <p>Wrong turn, or the link went stale. Either way, the front door still works.</p>
+    <p><a href="/">Back to alxo.city</a></p>
+  </main>
+</body>
+</html>
